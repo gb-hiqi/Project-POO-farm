@@ -1,6 +1,6 @@
 package fazenda.model;
 
-public class Gerente extends Funcionario implements Pagavel {
+public class Gerente extends Funcionario {
     private double bonus;
     private String setor;
 

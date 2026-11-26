@@ -1,6 +1,6 @@
 package fazenda.model;
 
-public class Motorista extends Funcionario implements Pagavel {
+public class Motorista extends Funcionario {
     private static final double VALOR_POR_KM = 0.5; 
 
     private String cnh;

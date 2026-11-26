@@ -1,6 +1,6 @@
 package fazenda.model;
 
-public class Agricultor extends Funcionario implements Pagavel {
+public class Agricultor extends Funcionario {
     private String cultura;
 
     public Agricultor(int cadastro, String nome, String cpf, double salario, String cultura) {
