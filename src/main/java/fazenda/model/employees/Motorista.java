@@ -1,4 +1,4 @@
-package fazenda.model;
+package fazenda.model.employees;
 
 public class Motorista extends Funcionario {
     private static final double VALOR_POR_KM = 0.5; 

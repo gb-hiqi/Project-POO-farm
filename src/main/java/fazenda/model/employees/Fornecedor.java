@@ -1,4 +1,6 @@
-package fazenda.model;
+package fazenda.model.employees;
+
+import fazenda.model.Pagavel;
 
 public class Fornecedor implements Pagavel {
     private String nome;

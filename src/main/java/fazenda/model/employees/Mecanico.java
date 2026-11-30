@@ -1,4 +1,4 @@
-package fazenda.model;
+package fazenda.model.employees;
 
 public class Mecanico extends Funcionario {
     private String ferramentas;

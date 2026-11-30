@@ -1,4 +1,4 @@
-package fazenda.model;
+package fazenda.model.employees;
 
 public class Agricultor extends Funcionario {
     private String cultura;
@@ -14,10 +14,10 @@ public class Agricultor extends Funcionario {
 
     @Override
     public void trabalhar() {
-        System.out.println(getNome() + " está cultivando " + cultura + ".");
+        System.out.println(getNome() + " esta cultivando " + cultura + ".");
     }
 
     public void colher() {
-        System.out.println(getNome() + " está colhendo " + cultura + ".");
+        System.out.println(getNome() + " esta colhendo " + cultura + ".");
     }
 }

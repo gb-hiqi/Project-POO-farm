@@ -1,4 +1,4 @@
-package fazenda.model;
+package fazenda.model.employees;
 
 public class Gerente extends Funcionario {
     private double bonus;
