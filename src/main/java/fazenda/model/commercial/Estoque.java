@@ -1,7 +1,9 @@
 package fazenda.model.commercial;
 
+import fazenda.exception.EstoqueInsuficienteException;
 import fazenda.model.products.Produto;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Estoque<T extends Produto> {
@@ -21,23 +23,23 @@ public class Estoque<T extends Produto> {
         itens.add(produto);
     }
 
-    // public void retirar(String nome, int quantidade) throws EstoqueInsuficienteException {
-    //     int disponivel = consultar(nome);
-    //     if(quantidade > disponivel) {
-    //         throw new EstoqueInsuficienteException("Estoque insuficiente de " + nome + ": pedido de " + quantidade + ", disponivel " + disponivel);
-    //     }
-    //     Iterator<T> it = itens.iterator();
-    //     while(it.hashNext()) {
-    //         T produto = it.next();
-    //         if(produto.getNome().equals(nome)) {
-    //             produto.setQuantidade(produto.getQuantidade() - quantidade);
-    //             if(produto.getQuantidade() == 0) {
-    //                 it.remove();
-    //             }
-    //             return;
-    //         }
-    //     }
-    // }
+    public void retirar(String nome, int quantidade) throws EstoqueInsuficienteException {
+        int disponivel = consultar(nome);
+        if(quantidade > disponivel) {
+            throw new EstoqueInsuficienteException("Estoque insuficiente de " + nome + ": pedido de " + quantidade + ", disponivel " + disponivel);
+        }
+        Iterator<T> it = itens.iterator();
+        while(it.hasNext()) {
+            T produto = it.next();
+            if(produto.getNome().equals(nome)) {
+                produto.setQuantidade(produto.getQuantidade() - quantidade);
+                if(produto.getQuantidade() == 0) {
+                    it.remove();
+                }
+                return;
+            }
+        }
+    }
 
     public int consultar(String nome) {
         for(T produto : itens) {
