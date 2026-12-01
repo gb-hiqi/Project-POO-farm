@@ -1,6 +1,6 @@
 package fazenda.model.products;
 
-import fazenda.model.Vendavel;
+import fazenda.model.interfaces.Vendavel;
 
 public abstract class Produto implements Vendavel {
     private String nome;
