@@ -1,6 +1,6 @@
-package fazenda.model.employees;
+package fazenda.model.commercial;
 
-import fazenda.model.Pagavel;
+import fazenda.model.interfaces.Pagavel;
 
 public class Fornecedor implements Pagavel {
     private String nome;
@@ -27,6 +27,6 @@ public class Fornecedor implements Pagavel {
 
     @Override
     public String toString() {
-        return String.format("Fornecedor %s (contrato R$ %.2f)", nome, valorContrato);
+        return "Fornecedor - " + nome + " | CNPJ: " + cnpj;
     }
 }

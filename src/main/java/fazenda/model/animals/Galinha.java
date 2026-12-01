@@ -1,7 +1,7 @@
 package fazenda.model.animals;
 
-import fazenda.model.products.Ovo;
 import fazenda.exception.AnimalDoenteException;
+import fazenda.model.products.Ovo;
 
 public class Galinha extends Animal {
     private int ovos;

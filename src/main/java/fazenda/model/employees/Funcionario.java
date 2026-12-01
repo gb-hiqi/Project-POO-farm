@@ -5,15 +5,19 @@ import fazenda.model.Pagavel;
 public abstract class Funcionario implements Pagavel {
     private int cadastro;
     private String nome;
+    private String turno;
     private double salario;
     private String cpf;
 
-    public Funcionario(int cadastro, String nome, String cpf, double salario) {
+    public Funcionario(int cadastro, String nome, String cpf, String turno, double salario) {
         this.cadastro = cadastro;
         this.nome = nome;
         this.salario = salario;
         this.cpf = cpf;
+        this.turno = turno;
     }
+
+    public abstract String getCargo();
 
     public int getCadastro() {
         return cadastro;
@@ -21,10 +25,6 @@ public abstract class Funcionario implements Pagavel {
 
     public String getNome() {
         return nome;
-    }
-
-    public double getSalario() {
-        return salario;
     }
 
     public String getCPF() {
@@ -36,15 +36,17 @@ public abstract class Funcionario implements Pagavel {
         return salario;
 }
 
-    public abstract void trabalhar();
-    
-    public double calcularSalario() {
-        return salario;
+    public String getTurno() {
+        return turno;
+    }
+
+    public void setTurno(String turno) {
+        this.turno = turno;
     }
 
     @Override
     public String toString() {
-        return String.format("%s #%d - %s (salário R$ %.2f)", getClass().getSimpleName(), cadastro, nome, calcularSalario());
+        return "[" + cadastro + "] " + getCargo() + " - " + nome + " | CPF: " + cpf + " | turno: " + turno;
     }
 
 }

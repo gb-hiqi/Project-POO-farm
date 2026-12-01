@@ -1,4 +1,8 @@
 package fazenda.exception;
 
-public class ItemNaoEncontradoException extends Exception {
+public class ItemNaoEncontradoException extends FazendaException {
+
+    public ItemNaoEncontradoException(String mensagem) {
+        super(mensagem);
+    }
 }

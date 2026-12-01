@@ -4,11 +4,15 @@ public class Gerente extends Funcionario {
     private double bonus;
     private String setor;
 
-    public Gerente(int cadastro, String nome, String cpf, double salario, double bonus, String setor) {
-        super(cadastro, nome, cpf,  salario);
+    public Gerente(int cadastro, String nome, String cpf, String turno, double salario, double bonus, String setor) {
+        super(cadastro, nome, cpf, turno,  salario);
         this.bonus = bonus;
         this.setor = setor;
     }
+
+    public void alterarTurno(Funcionario f, String novoTurno) {
+        f.setTurno(novoTurno);
+    } 
 
     public double getBonus() {
         return bonus;
@@ -19,12 +23,17 @@ public class Gerente extends Funcionario {
     }
 
     @Override
-    public void trabalhar() {
-        System.out.println(getNome() + " está gerenciando o setor " + setor + ".");
+    public String getCargo() {
+        return "Gerente";
     }
 
     @Override
-    public double calcularSalario() {
-        return getSalario() + bonus;
+    public double getValorPagamento() {
+        return super.getValorPagamento() + bonus;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " | setor: " + setor;
     }
 }
