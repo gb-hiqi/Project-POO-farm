@@ -1,0 +1,7 @@
+Como compilar o codigo:
+
+javac -encoding UTF-8 -d test (Get-ChildItem -Path src\main\java -Recurse -Filter *.java).FullName
+
+Como rodar o codigo:
+
+java -cp test fazenda.app.MainComercio
