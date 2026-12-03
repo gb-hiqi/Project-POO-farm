@@ -1,5 +1,4 @@
-package fazenda.model;
-
+package fazenda.model.interfaces;
 public interface Pagavel {
     double getValorPagamento();
 }

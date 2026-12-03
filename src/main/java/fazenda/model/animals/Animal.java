@@ -1,7 +1,7 @@
 package fazenda.model.animals;
 
 import fazenda.exception.AnimalDoenteException;
-import fazenda.model.Vendavel;
+import fazenda.model.interfaces.Vendavel;
 
 public abstract class Animal implements Vendavel {
     protected static final int LIMITE_PRODUCAO = 5;

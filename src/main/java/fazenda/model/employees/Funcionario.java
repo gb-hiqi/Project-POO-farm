@@ -1,6 +1,6 @@
 package fazenda.model.employees;
 
-import fazenda.model.Pagavel;
+import fazenda.model.interfaces.Pagavel;
 
 public abstract class Funcionario implements Pagavel {
     private int cadastro;

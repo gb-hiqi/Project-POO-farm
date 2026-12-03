@@ -1,20 +1,16 @@
 package fazenda.connection;
 
-import fazenda.exception.SaldoInsuficienteException;
-import fazenda.model.ProblemaTecnico;
-import fazenda.model.Trator;
-import fazenda.model.animals.Animal;
-import fazenda.model.commercial.Cliente;
-import fazenda.model.commercial.Estoque;
-import fazenda.model.commercial.Fornecedor;
-import fazenda.model.commercial.Pedido;
-import fazenda.model.commercial.Venda;
-import fazenda.model.employees.Funcionario;
-import fazenda.model.interfaces.Pagavel;
-import fazenda.model.products.Produto;
-import fazenda.repository.Repositorio;
+import fazenda.exception.*;
+import fazenda.model.*;
+import fazenda.model.animals.*;
+import fazenda.model.commercial.*;
+import fazenda.model.employees.*;
+import fazenda.model.interfaces.*;
+import fazenda.model.products.*;
+import fazenda.repository.*;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Queue;
@@ -80,6 +76,20 @@ public class Fazenda {
         return new ArrayList<>(filaEntregas);
     }
 
+    public List<ProblemaTecnico> getProblemaTecnicos() {
+        List<ProblemaTecnico> lista = new ArrayList<>(filaManutencao);
+        Collections.sort(lista);
+        return lista;
+    }
+
+    public List<Vendavel> listarItensVendavels() {
+        List<Vendavel> itens = new ArrayList<>();
+        itens.addAll(estoque.listarTodos());
+        itens.addAll(animals.listarTodos());
+        itens.addAll(tratores.listarTodos());
+        return itens;
+    }
+
     public void pagar(Pagavel p) throws SaldoInsuficienteException {
         double valor = p.getValorPagamento();
         if(valor > caixa) {
@@ -111,11 +121,51 @@ public class Fazenda {
         estoque.armazenar(p);
     }
 
-    public void armazenarPedido(Pedido p) {
+    public void registrarPedido(Pedido p) {
         filaEntregas.add(p);
     }
 
     public void reportarProblema(ProblemaTecnico p) {
         filaManutencao.add(p);
+    }
+
+    public Venda despacharProximaEntrega(Motorista m) throws FazendaException {
+        if(filaEntregas.isEmpty()) {
+            throw new FazendaException("Nao ha pedidos na fila para serem entregues.");
+        }
+        Pedido pedido = filaEntregas.poll();
+        darBaixaNoItem(pedido);
+
+        Venda venda = m.realizarEntrega(pedido);
+        vendas.adicionar(venda);
+        caixa += venda.calcularTotal();
+        return venda;
+    }
+
+    public void darBaixaNoItem(Pedido p) throws FazendaException {
+        Vendavel item = p.getItem();
+        if(item instanceof Produto) {
+            Produto produto = (Produto) item;
+            estoque.retirar(produto.getNome(), produto.getQuantidade());
+        } else if(item instanceof Animal) {
+            Animal animal = (Animal) item;
+            if(animal.estaVendido()) {
+                throw new FazendaException("O animal " + animal.getNome() + " ja esta vendido em outro pedido.");
+            }
+            animal.vender();
+            animals.remover(animal);
+        } else if(item instanceof Trator) {
+            Trator trator = (Trator) item;
+            tratores.remover(trator);
+        }
+    }
+
+    public void atenderProximoReparo(Mecanico m) throws FazendaException {
+        if(filaManutencao.isEmpty()) {
+            throw new FazendaException("Nao ha problemas atualmente na fila de manutencao.");
+        }
+        ProblemaTecnico problema = filaManutencao.peek();
+        m.consertar(problema);
+        filaManutencao.poll();
     }
 }
