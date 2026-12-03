@@ -28,7 +28,7 @@ public class MainComercio {
             int opcao;
             do {
                 mostrarMenu();
-                System.out.println("Escolha uma opcao: ");
+                System.out.print("Escolha uma opcao: ");
                 opcao = Scanner.nextInt();
                 Scanner.nextLine();
                 executar(opcao);
