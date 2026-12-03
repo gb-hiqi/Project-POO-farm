@@ -1,6 +1,7 @@
 package fazenda.app;
 
 import fazenda.connection.*;
+import fazenda.data.BancoDados;
 import fazenda.exception.*;
 import fazenda.model.Trator;
 import fazenda.model.animals.Animal;
@@ -13,16 +14,21 @@ import java.util.List;
 import java.util.Scanner;
 
 public class MainComercio {
-    private static Fazenda fazenda = new Fazenda(10000000.0);
     private static Scanner Scanner = new Scanner(System.in);
-
+    private static Fazenda fazenda = new Fazenda(10000000.0);
     public static void main(String[] args) {
+        try {
+        BancoDados.carregarComercio(fazenda);
+    } catch (FazendaException e) {
+        System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
+        return;
+    }
         System.out.println("----------Fazenda da Tia Joana----------");
         try {
             int opcao;
             do {
                 mostrarMenu();
-                System.out.print("Escolha uma opcao: ");
+                System.out.println("Escolha uma opcao: ");
                 opcao = Scanner.nextInt();
                 Scanner.nextLine();
                 executar(opcao);
