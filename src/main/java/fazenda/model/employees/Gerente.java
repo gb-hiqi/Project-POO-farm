@@ -6,6 +6,9 @@ public class Gerente extends Funcionario {
 
     public Gerente(int cadastro, String nome, String cpf, String turno, double salario, double bonus, String setor) {
         super(cadastro, nome, cpf, turno,  salario);
+        if(bonus < 0) {
+            throw new IllegalArgumentException("O bonus nao deve ser negativo");
+        }
         this.bonus = bonus;
         this.setor = setor;
     }

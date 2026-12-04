@@ -42,7 +42,7 @@ public class AppOperacional {
                 }
             } while (opcao != 0);            
         } finally {
-            Scanner.close();
+            // Scanner.close();
         }
 
     }
@@ -113,11 +113,21 @@ public class AppOperacional {
         }
     }
 
-    private static void cadastrarAnimal() {
+        private static void cadastrarAnimal() {
         System.out.println("Tipo 1 -> Vaca\nTipo 2 -> Galinha");
-        System.out.print("Escolha o tipo: ");
-        int tipo = Scanner.nextInt();
-        Scanner.nextLine();
+        int tipo = 0;
+        boolean valido = false;
+        do {
+            try {
+                System.out.print("Escolha o tipo: ");
+                tipo = Scanner.nextInt();
+                Scanner.nextLine();
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Tipo invalido. Digite apenas numeros.");
+                Scanner.nextLine();
+            }
+        } while (!valido);
 
         if (tipo != 1 && tipo != 2) {
             System.out.println("Tipo invalido.");
@@ -126,41 +136,178 @@ public class AppOperacional {
 
         System.out.print("Nome: ");
         String nome = Scanner.nextLine();
-        System.out.print("Peso (jg): ");
-        double peso = Scanner.nextDouble();
-        System.out.print("Idade (anos): ");
-        int idade = Scanner.nextInt();
-        System.out.print("Preco de venda (R$): ");
-        double preco = Scanner.nextDouble();
 
-        Animal animal;
+        double peso = 0.0;
+        valido = false;
+        do {
+            try {
+                System.out.print("Peso (kg): ");
+                peso = Scanner.nextDouble();
+                Scanner.nextLine();
+                if (peso <= 0) {
+                    throw new IllegalArgumentException("O peso deve ser maior que zero.");
+                }
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Peso invalido. Digite apenas numeros.");
+                Scanner.nextLine();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } while (!valido);
+
+        int idade = 0;
+        valido = false;
+        do {
+            try {
+                System.out.print("Idade (anos): ");
+                idade = Scanner.nextInt();
+                Scanner.nextLine();
+                if (idade < 0) {
+                    throw new IllegalArgumentException("A idade nao pode ser negativa.");
+                }
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Idade invalida. Digite apenas numeros inteiros.");
+                Scanner.nextLine();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } while (!valido);
+
+        double preco = 0.0;
+        valido = false;
+        do {
+            try {
+                System.out.print("Preco de venda (R$): ");
+                preco = Scanner.nextDouble();
+                Scanner.nextLine();
+                if (preco <= 0) {
+                    throw new IllegalArgumentException("O preco deve ser maior que zero.");
+                }
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Preco invalido. Digite apenas numeros.");
+                Scanner.nextLine();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } while (!valido);
+
+        Animal animal = null;
 
         if (tipo == 1) {
-            System.out.print("Litros por ordenha: ");
-            double litros = Scanner.nextDouble();
-            Scanner.nextLine();
-            animal = new Vaca(nome, peso, idade, preco, litros);
+            double litros = 0.0;
+            valido = false;
+            do {
+                try {
+                    System.out.print("Litros por ordenha: ");
+                    litros = Scanner.nextDouble();
+                    Scanner.nextLine();
+                    if (litros <= 0) {
+                        throw new IllegalArgumentException("Os litros devem ser maior que zero.");
+                    }
+                    valido = true;
+                } catch (InputMismatchException e) {
+                    System.out.println("Valor invalido. Digite apenas numeros.");
+                    Scanner.nextLine();
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+            } while (!valido);
+
+            try {
+                animal = new Vaca(nome, peso, idade, preco, litros);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         } else {
-            System.out.print("Ovos por coleta: ");
-            int ovos = Scanner.nextInt();
-            Scanner.nextLine();
-            animal = new Galinha(nome, peso, idade, preco, ovos);
+            int ovos = 0;
+            valido = false;
+            do {
+                try {
+                    System.out.print("Ovos por coleta: ");
+                    ovos = Scanner.nextInt();
+                    Scanner.nextLine();
+                    if (ovos <= 0) {
+                        throw new IllegalArgumentException("Os ovos devem ser maior que zero.");
+                    }
+                    valido = true;
+                } catch (InputMismatchException e) {
+                    System.out.println("Valor invalido. Digite apenas numeros inteiros.");
+                    Scanner.nextLine();
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+            } while (!valido);
+
+            try {
+                animal = new Galinha(nome, peso, idade, preco, ovos);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        if (animal == null) {
+            System.out.println("\n  Falha no cadastro.");
+            return;
         }
         fazenda.getAnimal().adicionar(animal);
         System.out.println("Cadastrado: " + animal);
     }
 
-    private static void cadastrarTrator() {
+        private static void cadastrarTrator() {
         System.out.print("Modelo do trator: ");
         String modelo = Scanner.nextLine();
-        System.out.print("Ano: ");
-        int ano = Scanner.nextInt();
-        Scanner.nextLine();
-        System.out.print("Valor (R$): ");
-        double preco = Scanner.nextDouble();
-        Scanner.nextLine();
 
-        Trator trator = new Trator(modelo, ano, preco);
+        int ano = 0;
+        boolean valido = false;
+        do {
+            try {
+                System.out.print("Ano: ");
+                ano = Scanner.nextInt();
+                Scanner.nextLine();
+                if (ano <= 0) {
+                    throw new IllegalArgumentException("O ano deve ser maior que zero.");
+                }
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Ano invalido. Digite apenas numeros inteiros.");
+                Scanner.nextLine();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } while (!valido);
+
+        double preco = 0.0;
+        valido = false;
+        do {
+            try {
+                System.out.print("Valor (R$): ");
+                preco = Scanner.nextDouble();
+                Scanner.nextLine();
+                if (preco <= 0) {
+                    throw new IllegalArgumentException("O valor deve ser maior que zero.");
+                }
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Valor invalido. Digite apenas numeros.");
+                Scanner.nextLine();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } while (!valido);
+
+        Trator trator = null;
+        try {
+            trator = new Trator(modelo, ano, preco);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        if (trator == null) {
+            System.out.println("\n  Falha no cadastro.");
+            return;
+        }
         fazenda.getTratores().adicionar(trator);
         System.out.println("Cadastrado: " + trator);
     }
@@ -329,17 +476,41 @@ public class AppOperacional {
             }
         }
         if (trator == null) {
-        throw new ItemNaoEncontradoException("Animal nao encontrado.");
+            throw new ItemNaoEncontradoException("Trator nao encontrado.");
         }
         System.out.print("Descricao do problema: ");
         String descricao = Scanner.nextLine();
-        System.out.print("Prioridade (1 = baixa.... 5 = urgente): ");
-        int prioridade = Scanner.nextInt();
-        if (prioridade < 1 || prioridade > 5) {
-            System.out.println("Prioridade invalida.");
+
+        int prioridade = 0;
+        boolean valido = false;
+        do {
+            try {
+                System.out.print("Prioridade (1 = baixa.... 5 = urgente): ");
+                prioridade = Scanner.nextInt();
+                Scanner.nextLine();
+                if (prioridade < 1 || prioridade > 5) {
+                    throw new IllegalArgumentException("Prioridade invalida. Use de 1 a 5.");
+                }
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Prioridade invalida. Digite apenas numeros.");
+                Scanner.nextLine();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } while (!valido);
+
+        ProblemaTecnico problema = null;
+        try {
+            problema = new ProblemaTecnico(trator, descricao, prioridade);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        if (problema == null) {
+            System.out.println("\n  Falha ao reportar o problema.");
             return;
         }
-        fazenda.reportarProblema(new ProblemaTecnico(trator, descricao, prioridade));
+        fazenda.reportarProblema(problema);
         System.out.println("Problema adicionado a fila de manutencao.");
     }
 
@@ -397,17 +568,25 @@ public class AppOperacional {
     }
 
     private static Funcionario escolherFuncionario(String mensagem) throws ItemNaoEncontradoException {
-        System.out.print(mensagem);
-        int num = Scanner.nextInt();
-        Funcionario f = null;
+        int num = 0;
+        boolean valido = false;
+        do {
+            try {
+                System.out.print(mensagem);
+                num = Scanner.nextInt();
+                Scanner.nextLine();
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Cadastro invalido. Digite apenas numeros.");
+                Scanner.nextLine();
+            }
+        } while (!valido);
+
         for(Funcionario t : fazenda.getFuncionarios().listarTodos()) {
             if(num == t.getCadastro()) {
-                f = t;
-                break;
+                return t;
             }
         }
-        Scanner.nextLine();
-        return f;
+        throw new ItemNaoEncontradoException("Funcionario nao encontrado.");
     }
-
 }

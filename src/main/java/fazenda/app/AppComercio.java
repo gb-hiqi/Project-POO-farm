@@ -41,7 +41,7 @@ public class AppComercio {
                 }
             } while (opcao != 0);            
         } finally {
-            Scanner.close();
+            // Scanner.close();
         }     
     }
 
@@ -101,7 +101,16 @@ public class AppComercio {
         System.out.print("CPF: ");
         String cpf = Scanner.nextLine();
 
-        Cliente c = new Cliente(nome, cpf);
+        Cliente c = null;
+        try {
+            c = new Cliente(nome, cpf);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        if (c == null) {
+            System.out.println("\n  Falha no cadastro.");
+            return;
+        }
         fazenda.getClientes().adicionar(c);
         System.out.println("Cadastrado: " + c);
     }
@@ -155,9 +164,25 @@ public class AppComercio {
                 break;
             }
         }
+        if (cliente == null) {
+            throw new ItemNaoEncontradoException("Cliente nao encontrado.");
+        }
 
         System.out.println("O que sera comprado?\n1 - Produto do estoque\n2 - Animal\n3 - Trator");
-        int tipo = Scanner.nextInt();
+        int tipo = 0;
+        boolean valido = false;
+        do {
+            try {
+                System.out.print("Opcao: ");
+                tipo = Scanner.nextInt();
+                Scanner.nextLine();
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Opcao invalida. Digite apenas numeros.");
+                Scanner.nextLine();
+            }
+        } while (!valido);
+
         Vendavel item = null;
         int quantidade;
 
@@ -170,22 +195,47 @@ public class AppComercio {
             for(int i = 0; i < produtos.size(); i++) {
                 System.out.println((i+1) + " - " + produtos.get(i));
             }
-            System.out.print("Numero do produto: ");
-            int escolha = Scanner.nextInt();
-            Scanner.nextLine();
+
+            int escolha = 0;
+            valido = false;
+            do {
+                try {
+                    System.out.print("Numero do produto: ");
+                    escolha = Scanner.nextInt();
+                    Scanner.nextLine();
+                    valido = true;
+                } catch (InputMismatchException e) {
+                    System.out.println("Numero invalido. Digite apenas numeros inteiros.");
+                    Scanner.nextLine();
+                }
+            } while (!valido);
+
             if (escolha < 1 || escolha > produtos.size()) {
                 System.out.println("Produto invalido.");
                 return;
             }
             Produto produto = produtos.get(escolha - 1);
             System.out.println("Disponivel: " + fazenda.getEstoque().consultar(produto.getNome()));
-            System.out.print("Quantidade: ");
-            quantidade = Scanner.nextInt();
-            Scanner.nextLine();
-            if (quantidade <= 0) {
-                System.out.println("Quantidade invalida.");
-                return;
-            }
+
+            quantidade = 0;
+            valido = false;
+            do {
+                try {
+                    System.out.print("Quantidade: ");
+                    quantidade = Scanner.nextInt();
+                    Scanner.nextLine();
+                    if (quantidade <= 0) {
+                        throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
+                    }
+                    valido = true;
+                } catch (InputMismatchException e) {
+                    System.out.println("Quantidade invalida. Digite apenas numeros inteiros.");
+                    Scanner.nextLine();
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+            } while (!valido);
+
             item = produto;
         } else if(tipo == 2) {
             for (Animal a : fazenda.getAnimal().listarTodos()) {
@@ -195,10 +245,13 @@ public class AppComercio {
             String nome = Scanner.nextLine();
 
             for(Animal a: fazenda.getAnimal().listarTodos()) {
-            if(a.getNome().equals(nome)) {
-                item = a;
-                break;
+                if(a.getNome().equals(nome)) {
+                    item = a;
+                    break;
+                }
             }
+            if (item == null) {
+                throw new ItemNaoEncontradoException("Animal nao encontrado.");
             }
             quantidade = 1;
         } else if(tipo == 3) {
@@ -213,16 +266,27 @@ public class AppComercio {
                     break;
                 }
             }
+            if (item == null) {
+                throw new ItemNaoEncontradoException("Trator nao encontrado.");
+            }
             quantidade = 1;
         } else {
             System.out.println("Opcao invalida.");
             return;
         }
 
-        Pedido pedido = new Pedido(cliente, item, quantidade);
+        Pedido pedido = null;
+        try {
+            pedido = new Pedido(cliente, item, quantidade);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        if (pedido == null) {
+            System.out.println("\n  Falha ao registrar o pedido.");
+            return;
+        }
         fazenda.registrarPedido(pedido);
         System.out.println("Pedido registrado na fila de entregas: " + pedido);
-
     }
 
     private static void mostrarFilaEntregas() {
@@ -245,14 +309,29 @@ public class AppComercio {
         for (Funcionario f : fazenda.getFuncionarios().listarTodos()) {
             System.out.println(f);
         }
-        System.out.print("Cadastro do motorista: ");
-        int cadastro = Scanner.nextInt();
+        int cadastro = 0;
+        boolean valido = false;
+        do {
+            try {
+                System.out.print("Cadastro do motorista: ");
+                cadastro = Scanner.nextInt();
+                Scanner.nextLine();
+                valido = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Cadastro invalido. Digite apenas numeros.");
+                Scanner.nextLine();
+            }
+        } while (!valido);
+
         Funcionario funcionario = null;
         for(Funcionario f : fazenda.getFuncionarios().listarTodos()) {
             if(f.getCadastro() == cadastro) {
                 funcionario = f;
                 break;
             }
+        }
+        if (funcionario == null) {
+            throw new ItemNaoEncontradoException("Funcionario nao encontrado.");
         }
         if(!(funcionario instanceof Motorista)) {
             System.out.println(funcionario.getNome() + " nao e motorista.");

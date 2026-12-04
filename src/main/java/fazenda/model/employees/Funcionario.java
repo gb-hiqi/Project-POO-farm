@@ -12,6 +12,9 @@ public abstract class Funcionario implements Pagavel {
     public Funcionario(int cadastro, String nome, String cpf, String turno, double salario) {
         this.cadastro = cadastro;
         this.nome = nome;
+        if(salario < 0) {
+            throw new IllegalArgumentException("O salario nao deve ser negativo.");
+        }
         this.salario = salario;
         this.cpf = cpf;
         this.turno = turno;
