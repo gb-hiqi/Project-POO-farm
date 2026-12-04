@@ -245,16 +245,16 @@ public class AppOperacional {
                 animal = new Galinha(nome, peso, idade, preco, ovos);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
+                }
             }
-        }
 
-        if (animal == null) {
-            System.out.println("\n  Falha no cadastro.");
-            return;
+            if (animal == null) {
+                System.out.println("\n  Falha no cadastro.");
+                return;
+            }
+            fazenda.getAnimal().adicionar(animal);
+            System.out.println("Cadastrado: " + animal);
         }
-        fazenda.getAnimal().adicionar(animal);
-        System.out.println("Cadastrado: " + animal);
-    }
 
         private static void cadastrarTrator() {
         System.out.print("Modelo do trator: ");

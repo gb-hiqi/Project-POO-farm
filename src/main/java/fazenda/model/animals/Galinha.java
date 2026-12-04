@@ -25,6 +25,6 @@ public class Galinha extends Animal {
 
     @Override
     public String toString() {
-        return "Galinha " + super.toString() + " | " + ovos + " ovos por coleta";
+        return "Nome da galinha: " + super.toString() + " | " + ovos + " ovos por coleta";
     }
 }
