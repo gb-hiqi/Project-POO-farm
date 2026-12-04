@@ -1,14 +1,17 @@
-Como compilar o codigo:
-
+Como compilar o codigo (Windows / PowerShell):
 javac -encoding UTF-8 -d test (Get-ChildItem -Path src\main\java -Recurse -Filter *.java).FullName
 
 Como compilar (Linux):
 javac -encoding UTF-8 -d test $(find src/main/java -type f -name "*.java")
 
-Como rodar o codigo:
+Como rodar o sistema completo (menu principal com todos os modulos):
+java -cp test fazenda.app.Main
 
-java -cp test fazenda.app.MainMain
-java -cp test fazenda.app.MainComercio
-java -cp test fazenda.app.MainOperacional
-java -cp test fazenda.app.MainInspetor
-java -cp test fazenda.app.MainRH
+Para rodar um modulo sozinho:
+java -cp test fazenda.app.AppOperacional
+java -cp test fazenda.app.AppComercio
+java -cp test fazenda.app.AppInspetor
+java -cp test fazenda.app.AppRH
+
+Obs.: a pasta test/ e so a saida da compilacao (.class) e esta no .gitignore,
+entao ela nao deve ir para o GitHub.

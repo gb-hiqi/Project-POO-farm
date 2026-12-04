@@ -8,23 +8,31 @@ import fazenda.model.Trator;
 import fazenda.model.animals.*;
 import fazenda.model.employees.*;
 import fazenda.model.products.*;
+import fazenda.util.Teclado;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
 
 public class AppOperacional {
-    private static Fazenda fazenda = new Fazenda(10000000.0);
-    private static Scanner Scanner = new Scanner(System.in);
+    private static Fazenda fazenda;
+    private static Scanner Scanner = Teclado.SCANNER;
 
+    // Para rodar este modulo sozinho (sem passar pelo Main)
     public static void main(String[] args) {
+        Fazenda propria = new Fazenda(10000000.0);
         try {
-        BancoDados.carregarOperacional(fazenda);
+            BancoDados.carregarOperacional(propria);
         } catch (FazendaException e) {
             System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
             return;
         }
+        iniciar(propria);
+    }
 
+    // Chamado pelo Main, usando a fazenda compartilhada
+    public static void iniciar(Fazenda f) {
+        fazenda = f;
         System.out.println("----------Fazenda da Tia Joana----------");
         try {
             int opcao = -1;
@@ -320,14 +328,17 @@ public class AppOperacional {
         }
         int animaisDoentes = 0;
 
-        System.out.println("Animais: ");
+        System.out.println("Animais doentes:");
         for(Animal t : a) {
             if(t.estaDoente()) {
                 System.out.println(t);
                 animaisDoentes++;
             }
         }
-        System.out.println(animaisDoentes + " quandtidade de animal(is) doente(s) de: " + a.size() + ".");
+        if(animaisDoentes == 0) {
+            System.out.println("  Nenhum animal doente.");
+        }
+        System.out.println(animaisDoentes + " animal(is) doente(s) de um total de " + a.size() + ".");
     }
 
     private static void listarTratores() {
@@ -390,8 +401,9 @@ public class AppOperacional {
                     totalLitros += litros;
                     System.out.print("  " + vaca.getNome() + ": " + litros + " L");
                     if (vaca.estaDoente()) {
-                        System.out.print(" (atingiu o limite de producao e ficou doente)\n");
+                        System.out.print(" (atingiu o limite de producao e ficou doente)");
                     }
+                    System.out.println();
                 } catch (AnimalDoenteException e) {
                     System.out.println("  " + e.getMessage());
                 }

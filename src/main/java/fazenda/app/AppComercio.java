@@ -10,20 +10,29 @@ import fazenda.model.employees.Funcionario;
 import fazenda.model.employees.Motorista;
 import fazenda.model.interfaces.*;
 import fazenda.model.products.*;
+import fazenda.util.Teclado;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
 public class AppComercio {
-    private static Scanner Scanner = new Scanner(System.in);
-    private static Fazenda fazenda = new Fazenda(10000000.0);
+    private static Scanner Scanner = Teclado.SCANNER;
+    private static Fazenda fazenda;
+    // Para rodar este modulo sozinho (sem passar pelo Main)
     public static void main(String[] args) {
+        Fazenda propria = new Fazenda(10000000.0);
         try {
-        BancoDados.carregarComercio(fazenda);
-    } catch (FazendaException e) {
-        System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
-        return;
+            BancoDados.carregarComercio(propria);
+        } catch (FazendaException e) {
+            System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
+            return;
+        }
+        iniciar(propria);
     }
+
+    // Chamado pelo Main, usando a fazenda compartilhada
+    public static void iniciar(Fazenda f) {
+        fazenda = f;
         System.out.println("----------Fazenda da Tia Joana----------");
         try {
             int opcao = -1;
@@ -119,6 +128,7 @@ public class AppComercio {
         List<Cliente> c = fazenda.getClientes().listarTodos();
         if(c.isEmpty()) {
             System.out.println("Nenhum cliente cadastrado ainda.");
+            return;
         }
         System.out.println("Clientes:");
         for(Cliente t : c) {
@@ -142,6 +152,7 @@ public class AppComercio {
         List<Produto> p = fazenda.getEstoque().listarTodos();
         if(p.isEmpty()) {
             System.out.println("Nao tem produtos no estoque.");
+            return;
         }
         System.out.println("Produtos do estoque:");
         double total = 0;
@@ -152,7 +163,7 @@ public class AppComercio {
         System.out.println("Valor total no estoque: R$ " + String.format("%.2f", total));
     }
 
-    private static void registrarPedido() throws ItemNaoEncontradoException {
+    private static void registrarPedido() throws FazendaException {
         listarClientes();
         System.out.print("CPF do cliente: ");
         String cpf = Scanner.nextLine();
@@ -293,6 +304,7 @@ public class AppComercio {
         List<Pedido> p = fazenda.getPedidosPendentes();
         if(p.isEmpty()) {
             System.out.println("Nao tem pedidos na fila de espera para entregar.");
+            return;
         }
         System.out.println("Fila de entregas: (Primeiro = Proximo a sair)");
         for(Pedido t : p) {
@@ -352,6 +364,7 @@ public class AppComercio {
         List<Venda> v = fazenda.getVendas().listarTodos();
         if(v.isEmpty()) {
             System.out.println("Nenhuma venda registrada.");
+            return;
         }
         double total = 0;
         System.out.println("Vendas realizadas: ");
@@ -359,6 +372,6 @@ public class AppComercio {
             System.out.println(t);
             total += t.calcularTotal();
         }
-        System.out.println("Total vendido: " + String.format("%.2f", total) + "| Caixa: R$ " + String.format("%.2f", fazenda.getCaixa()));
+        System.out.println("Total vendido: R$ " + String.format("%.2f", total) + " | Caixa: R$ " + String.format("%.2f", fazenda.getCaixa()));
     }
 }

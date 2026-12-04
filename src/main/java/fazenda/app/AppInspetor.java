@@ -4,29 +4,36 @@ import fazenda.connection.Fazenda;
 import fazenda.data.BancoDados;
 import fazenda.exception.FazendaException;
 import fazenda.util.InspectorReflexao;
+import fazenda.util.Teclado;
 import java.util.List;
 import java.util.Scanner;
 
 public class AppInspetor {
-    private static Fazenda fazenda = new Fazenda(10000000.0);
-    private static Scanner scanner = new Scanner(System.in);
+    private static Fazenda fazenda;
+    private static Scanner scanner = Teclado.SCANNER;
 
+    // Para rodar este modulo sozinho (sem passar pelo Main)
     public static void main(String[] args) {
+        Fazenda propria = new Fazenda(10000000.0);
         try {
-            if(!carregarDados()) {
-                return;
-            }
-
-            System.out.println("----------Inspetor de Reflexao - Fazenda da Tia Joana----------");
-            int opcao;
-            do {
-                mostrarMenu();
-                opcao = lerInteiro("Escolha uma opcao: ");
-                executar(opcao);
-            } while(opcao != 0);
-        } finally {
-            // scanner.close();
+            BancoDados.carregarTudo(propria);
+        } catch (FazendaException e) {
+            System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
+            return;
         }
+        iniciar(propria);
+    }
+
+    // Chamado pelo Main, usando a fazenda compartilhada
+    public static void iniciar(Fazenda f) {
+        fazenda = f;
+        System.out.println("----------Inspetor de Reflexao - Fazenda da Tia Joana----------");
+        int opcao;
+        do {
+            mostrarMenu();
+            opcao = lerInteiro("Escolha uma opcao: ");
+            executar(opcao);
+        } while(opcao != 0);
     }
 
     private static void mostrarMenu() {
@@ -77,47 +84,6 @@ public class AppInspetor {
             default:
                 System.out.println("Opcao invalida.");
         }
-    }
-
-    private static boolean carregarDados() {
-
-        //================  MODELO ANTIGO DE CARREGAMENTO 
-        //System.out.println("Dados de exemplo para carregar na Fazenda:");
-        //System.out.println("1. Operacional (funcionarios, animais, tratores)");
-        //System.out.println("2. Comercial (cliente, estoque, pedido)");
-        //System.out.println("3. Ambos");
-        //int escolha = lerInteiro("Escolha: ");
-
-        //try {
-        //    switch(escolha) {
-        //        case 1:
-        //            BancoDados.carregarOperacional(fazenda);
-        //            break;
-        //        case 2:
-        //            BancoDados.carregarComercio(fazenda);
-        //            break;
-        //        case 3:
-        //            BancoDados.carregarOperacional(fazenda);
-        //            BancoDados.carregarComercio(fazenda);
-        //            break;
-        //        default:
-        //            System.out.println("Opcao invalida.");
-        //            return false;
-        //    }
-        //} catch(FazendaException e) {
-        //    System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
-        //    return false;
-        //}
-        //================  MODELO ANTIGO DE CARREGAMENTO 
-
-        try {
-            BancoDados.carregarOperacional(fazenda);
-            BancoDados.carregarComercio(fazenda);
-        } catch (FazendaException e) {
-            System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
-            return false;
-        }
-        return true;
     }
 
     private static void listarClasses() {
