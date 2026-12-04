@@ -2,6 +2,10 @@ Como compilar o codigo:
 
 javac -encoding UTF-8 -d test (Get-ChildItem -Path src\main\java -Recurse -Filter *.java).FullName
 
+Como compilar (Linux):
+javac -encoding UTF-8 -d test $(find src/main/java -type f -name "*.java")
+
 Como rodar o codigo:
 
 java -cp test fazenda.app.MainComercio
+java -cp test fazenda.app.MainOperacional
