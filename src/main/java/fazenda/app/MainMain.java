@@ -23,6 +23,9 @@ public class MainMain {
                 case 3:
                     MainInspetor.main(args);
                     break;
+                case 4:
+                    MainRH.main(args);
+                    break;
                 case 0:
                     System.out.println("Encerrando o sistema...");
                     break;
@@ -38,7 +41,8 @@ public class MainMain {
         System.out.println("\n--- Menu Principal ---");
         System.out.println("1. Modulo Operacional (MainOperacional)");
         System.out.println("2. Modulo Comercial (MainComercio)");
-        System.out.println("3. Inspetor de Reflexao (MainInspetor)");
+        System.out.println("3. Modulo de Reflexao (MainInspetor)");
+        System.out.println("4. Modulo de Recursos Humanos (MainRH)");
         System.out.println("0. Sair");
     }
 

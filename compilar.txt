@@ -11,3 +11,4 @@ java -cp test fazenda.app.MainMain
 java -cp test fazenda.app.MainComercio
 java -cp test fazenda.app.MainOperacional
 java -cp test fazenda.app.MainInspetor
+java -cp test fazenda.app.MainRH
