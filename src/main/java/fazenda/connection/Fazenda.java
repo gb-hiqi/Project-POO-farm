@@ -76,7 +76,7 @@ public class Fazenda {
         return new ArrayList<>(filaEntregas);
     }
 
-    public List<ProblemaTecnico> getProblemaTecnicos() {
+    public List<ProblemaTecnico> getProblemasTecnicos() {
         List<ProblemaTecnico> lista = new ArrayList<>(filaManutencao);
         Collections.sort(lista);
         return lista;
