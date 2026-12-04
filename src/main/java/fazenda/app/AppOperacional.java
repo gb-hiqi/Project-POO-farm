@@ -8,6 +8,7 @@ import fazenda.model.Trator;
 import fazenda.model.animals.*;
 import fazenda.model.employees.*;
 import fazenda.model.products.*;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -17,22 +18,29 @@ public class AppOperacional {
     private static Scanner Scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-         try {
+        try {
         BancoDados.carregarOperacional(fazenda);
         } catch (FazendaException e) {
             System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
             return;
         }
 
+        System.out.println("----------Fazenda da Tia Joana----------");
         try {
-            int opcao;
+            int opcao = -1;
             do {
+                try {
                 mostrarMenu();
                 System.out.print("Escolha uma opcao: ");
                 opcao = Scanner.nextInt();
                 Scanner.nextLine();
                 executar(opcao);
-            } while (opcao != 0);
+                } catch (InputMismatchException e) {
+                    System.out.println("Digite um numero como opcao.");
+                    Scanner.nextLine();
+                    opcao = -1;
+                }
+            } while (opcao != 0);            
         } finally {
             Scanner.close();
         }

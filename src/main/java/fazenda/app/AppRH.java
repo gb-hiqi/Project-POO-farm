@@ -7,6 +7,7 @@ import fazenda.model.commercial.*;
 import fazenda.model.employees.*;
 import fazenda.model.interfaces.*;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -23,13 +24,19 @@ public class AppRH {
     }
         System.out.println("----------Fazenda da Tia Joana----------");
         try {
-            int opcao;
+            int opcao = -1;
             do {
+                try {
                 mostrarMenu();
                 System.out.print("Escolha uma opcao: ");
                 opcao = Scanner.nextInt();
                 Scanner.nextLine();
                 executar(opcao);
+                } catch (InputMismatchException e) {
+                    System.out.println("Digite um numero como opcao.");
+                    Scanner.nextLine();
+                    opcao = -1;
+                }
             } while (opcao != 0);            
         } finally {
             Scanner.close();
@@ -90,6 +97,7 @@ public class AppRH {
         System.out.println("Tipo: 1-Gerente 2-Agricultor 3-Motorista 4-Veterinario 5-Motorista");
         System.out.print("Tipo: ");
         int tipo = Scanner.nextInt();
+        Scanner.nextLine();
 
         if(tipo < 1 || tipo > 5) {
             System.out.println("Tipo invalido.");
@@ -103,6 +111,7 @@ public class AppRH {
         System.out.print("Salario: R$ ");
         double salario = Scanner.nextDouble();
         int cadastro = fazenda.getFuncionarios().listarTodos().size() + 1;
+        Scanner.nextLine();
 
         Funcionario novo;
         if(tipo == 1) {
@@ -239,7 +248,7 @@ public class AppRH {
 
     private static String lerTurno() {
         while (true) {
-            System.out.println("Turno (1-Manha, 2-Tarde, 3-Noite): ");
+            System.out.print("Turno (1-Manha, 2-Tarde, 3-Noite): ");
             int opcao = Scanner.nextInt();
             if (opcao == 1) return "Manha";
             if (opcao == 2) return "Tarde";

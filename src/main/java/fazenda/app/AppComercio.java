@@ -10,6 +10,7 @@ import fazenda.model.employees.Funcionario;
 import fazenda.model.employees.Motorista;
 import fazenda.model.interfaces.*;
 import fazenda.model.products.*;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -25,17 +26,23 @@ public class AppComercio {
     }
         System.out.println("----------Fazenda da Tia Joana----------");
         try {
-            int opcao;
+            int opcao = -1;
             do {
+                try {
                 mostrarMenu();
                 System.out.print("Escolha uma opcao: ");
                 opcao = Scanner.nextInt();
                 Scanner.nextLine();
                 executar(opcao);
+                } catch (InputMismatchException e) {
+                    System.out.println("Digite um numero como opcao.");
+                    Scanner.nextLine();
+                    opcao = -1;
+                }
             } while (opcao != 0);            
         } finally {
             Scanner.close();
-        }    
+        }     
     }
 
     public static void mostrarMenu() {
