@@ -25,7 +25,7 @@ public class AppInspetor {
                 executar(opcao);
             } while(opcao != 0);
         } finally {
-            scanner.close();
+            // scanner.close();
         }
     }
 

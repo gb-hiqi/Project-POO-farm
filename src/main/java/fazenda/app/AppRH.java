@@ -209,11 +209,12 @@ public class AppRH {
 
         Fornecedor fornecedor = null;
 
-        try {
+        do{
+            try {
             System.out.print("Valor do contrato: R$ ");
             valor = Scanner.nextDouble();
             Scanner.nextLine();
-            if(valor <= 0) {
+            if(valor < 0) {
                 throw new IllegalArgumentException("O valor do contrato tem que ser maior do que zero.");
             }
             valido = true;
@@ -222,6 +223,7 @@ public class AppRH {
             Scanner.nextLine();
         } catch (IllegalArgumentException e) {
             System.out.print(e.getMessage());
+        }
         } while(!valido);
         
         try {

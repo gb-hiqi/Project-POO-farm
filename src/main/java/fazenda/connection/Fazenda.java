@@ -146,7 +146,7 @@ public class Fazenda {
         Vendavel item = p.getItem();
         if(item instanceof Produto) {
             Produto produto = (Produto) item;
-            estoque.retirar(produto.getNome(), produto.getQuantidade());
+            estoque.retirar(produto.getNome(), p.getQuantidade());
         } else if(item instanceof Animal) {
             Animal animal = (Animal) item;
             if(animal.estaVendido()) {
