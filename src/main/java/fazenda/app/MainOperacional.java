@@ -19,10 +19,10 @@ public class MainOperacional {
     public static void main(String[] args) {
          try {
         BancoDados.carregarOperacional(fazenda);
-    } catch (FazendaException e) {
-        System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
-        return;
-    }
+        } catch (FazendaException e) {
+            System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
+            return;
+        }
 
         try {
             int opcao;
@@ -77,7 +77,7 @@ public class MainOperacional {
                     ordenharVacas(); 
                     break;
                 case 7: 
-                    coletarOvos(); 
+                    coletarOvos();
                     break;
                 case 8: 
                     tratarAnimal(); 
@@ -189,7 +189,6 @@ public class MainOperacional {
 
     private static void realizarColheita() throws FazendaException {
         listarFuncionarios();
-        System.out.print("Cadastro do agricultor: ");
         Funcionario f = escolherFuncionario("Cadastro do agricultor: ");
 
         if(!(f instanceof Agricultor)) {
@@ -209,7 +208,7 @@ public class MainOperacional {
             }
         }
         if (trator == null) {
-        throw new ItemNaoEncontradoException("Animal nao encontrado.");
+        throw new ItemNaoEncontradoException("Trator nao encontrado.");
         }
 
         Saca saca = agricultor.colher(trator);
@@ -246,7 +245,7 @@ public class MainOperacional {
         if (vacas == 0) {
             System.out.println("Nenhuma vaca cadastrada.");
         } else {
-            System.out.println("Total guardado no estoque: " + totalLitros + " litros de leite.");
+            System.out.println("Total adicionado ao estoque: " + totalLitros + " litros de leite.");
         }
     }
 
@@ -276,7 +275,7 @@ public class MainOperacional {
         if (galinhas == 0) {
             System.out.println("Nenhuma galinha cadastrada.");
         } else {
-            System.out.println("Total guardado no estoque: " + totalOvos + " ovos.");
+            System.out.println("Total adicionado ao estoque: " + totalOvos + " ovos.");
         }
     }
 
@@ -394,10 +393,12 @@ public class MainOperacional {
         int num = Scanner.nextInt();
         Funcionario f = null;
         for(Funcionario t : fazenda.getFuncionarios().listarTodos()) {
-            if(num == t.getCadastro());
-            f = t;
-            break;
+            if(num == t.getCadastro()) {
+                f = t;
+                break;
+            }
         }
+        Scanner.nextLine();
         return f;
     }
 
