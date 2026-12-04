@@ -13,7 +13,7 @@ import fazenda.model.products.Leite;
 
     public Leite ordenhar() throws AnimalDoenteException {
         registrarProducao();
-        int litros = (int) Math.round(litrosPorOrdenha); //Entender melhor
+        int litros = (int) Math.round(litrosPorOrdenha);
         return new Leite(litros, false);
     }
     

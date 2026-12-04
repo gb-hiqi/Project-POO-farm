@@ -9,6 +9,12 @@ public abstract class Produto implements Vendavel {
 
     public Produto(String nome, double precoUnitario, int quantidade) {
         this.nome = nome;
+        if(precoUnitario < 0) {
+            throw new IllegalArgumentException("Digite um preco valido.");
+        }
+        if(quantidade < 0) {
+            throw new IllegalArgumentException("Digite uma quantidade valida.");
+        }
         this.precoUnitario = precoUnitario;
         this.quantidade = quantidade;
     }
@@ -31,6 +37,9 @@ public abstract class Produto implements Vendavel {
     }
 
     public void setQuantidade(int quantidade) {
+        if(quantidade < 0) {
+            throw new IllegalArgumentException("Digite uma quantidade valida.");
+        }
         this.quantidade = quantidade;
     }
 

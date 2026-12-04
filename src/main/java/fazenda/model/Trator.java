@@ -12,6 +12,12 @@ public class Trator implements Vendavel {
 
     public Trator(String modelo, int ano, double valor) {
         this.modelo = modelo;
+        if(ano < 0) {
+            throw new IllegalArgumentException("Digite um ano valido.");
+        }
+        if(valor < 0) {
+            throw new IllegalArgumentException("Digite um valor valido.");
+        }
         this.ano = ano;
         this.valor = valor;
         this.quebrado = false;
@@ -32,6 +38,9 @@ public class Trator implements Vendavel {
     }
 
     public void usar(int horas) {
+        if(horas < 0) {
+            throw new IllegalArgumentException("Digite uma quantidade de horas valida.");
+        }
         horasUso+= horas;
         if(horasUso >= LIMITE_HORAS) {
             quebrado = true;

@@ -16,6 +16,9 @@ public class Pedido {
         this.data = LocalDate.now();
         this.cliente = cliente;
         this.item = item;
+        if(quantidade < 0) {
+            throw new IllegalArgumentException("Digite uma quantidade valida.");
+        }
         this.quantidade = quantidade;
     }
 

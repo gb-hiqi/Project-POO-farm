@@ -8,6 +8,9 @@ public class ProblemaTecnico implements Comparable<ProblemaTecnico> {
     public ProblemaTecnico(Trator t, String descricao, int prioridade) {
         this.trator = t;
         this.descricao = descricao;
+        if(prioridade < 1 || prioridade > 5) {
+            throw new IllegalArgumentException("Digite uma prioridade valida.");
+        }
         this.prioridade = prioridade;
     }
 

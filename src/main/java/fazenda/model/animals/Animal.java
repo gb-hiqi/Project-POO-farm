@@ -16,6 +16,15 @@ public abstract class Animal implements Vendavel {
     
     public Animal(String nome, double peso, int idade, double precoBase) {
         this.nome = nome;
+        if(idade < 0) {
+            throw new IllegalArgumentException("Digite uma idade valida.");
+        }
+        if(peso < 0) {
+            throw new IllegalArgumentException("Digite um peso valido.");
+        }
+        if(precoBase < 0) {
+            throw new IllegalArgumentException("Digite uma preco positivo.");
+        }
         this.peso = peso;
         this.idade = idade;
         this.precoBase = precoBase;

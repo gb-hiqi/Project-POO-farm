@@ -9,6 +9,9 @@ public class Saca extends Produto {
     public Saca(int quantidade, String tipoGrao, double pesoKg) {
         super("Saca de " + tipoGrao, PRECO_SACA, quantidade);
         this.tipoGrao = tipoGrao;
+        if(pesoKg < 0) {
+            throw new IllegalArgumentException("Digite um peso valido.");
+        }
         this.pesoKg = pesoKg;
     }
 

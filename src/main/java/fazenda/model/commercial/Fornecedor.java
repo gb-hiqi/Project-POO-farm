@@ -10,6 +10,9 @@ public class Fornecedor implements Pagavel {
     public Fornecedor(String nome, String cnpj, double valorContrato) {
         this.nome = nome;
         this.cnpj = cnpj;
+        if(valorContrato < 0) {
+            throw new IllegalArgumentException("Digite um valor de contrato valido.");
+        }
         this.valorContrato = valorContrato;
     }
 
