@@ -56,4 +56,20 @@ public class BancoDados {
 
         fazenda.reportarProblema(new ProblemaTecnico(valtra, "Farol queimado", 2));      
     }
+
+    public static void carregarRH(Fazenda fazenda) throws FazendaException {
+        fazenda.getFuncionarios().adicionar(new Gerente(1, "Ana Souza", "111.111.111-11", "Manha", 6000, 1500, "Adiministração"));
+        fazenda.getFuncionarios().adicionar(new Agricultor(2, "Joao Lima", "222.222.222-22", "Manha", 2500, "Soja"));
+
+        Mecanico mecanico = new Mecanico(3, "Carlos Dias", "333.333.333-33", "Tarde", 3000);
+        mecanico.adicionarFerramentas("Chave inglesa");
+        mecanico.adicionarFerramentas("Macaco hidraulico");
+        fazenda.getFuncionarios().adicionar(mecanico);
+
+        fazenda.getFuncionarios().adicionar(new Veterinario(4, "Beatriz Rocha", "444.444.444-44", "Manha", 4500, "CRMV-SP 12345"));
+        fazenda.getFuncionarios().adicionar(new Motorista(5, "Pedro Alves", "555.555.555-55", "Tarde", 2800, "12345678900"));
+
+        fazenda.getFornecedores().adicionar(new Fornecedor("Agro Insumos Ltda", "12.345.678/0001-90", 3500));
+        fazenda.getFornecedores().adicionar(new Fornecedor("Racoes Boa Vista", "98.765.432/0001-10", 2000));
+    }
 }

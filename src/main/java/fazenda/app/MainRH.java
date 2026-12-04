@@ -1,0 +1,251 @@
+package fazenda.app;
+
+import fazenda.connection.*;
+import fazenda.data.BancoDados;
+import fazenda.exception.*;
+import fazenda.model.commercial.*;
+import fazenda.model.employees.*;
+import fazenda.model.interfaces.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class MainRH {
+    private static Fazenda fazenda = new Fazenda(100000000.0);
+    private static Scanner Scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        try {
+        BancoDados.carregarRH(fazenda);
+    } catch (FazendaException e) {
+        System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
+        return;
+    }
+        System.out.println("----------Fazenda da Tia Joana----------");
+        try {
+            int opcao;
+            do {
+                mostrarMenu();
+                System.out.print("Escolha uma opcao: ");
+                opcao = Scanner.nextInt();
+                Scanner.nextLine();
+                executar(opcao);
+            } while (opcao != 0);            
+        } finally {
+            Scanner.close();
+        }   
+    }
+
+    private static void mostrarMenu() {
+        System.out.println("\n1. Cadastrar funcionario");
+        System.out.println("2. Cadastrar fornecedor");
+        System.out.println("3. Listar funcionarios");
+        System.out.println("4. Listar fornecedores");
+        System.out.println("5. Alterar turno de um funcionario");
+        System.out.println("6. Consultar pagamentos");
+        System.out.println("7. Pagar um funcionario");
+        System.out.println("8. Pagar todos (funcionarios e fornecedores)");
+        System.out.println("0. Sair");
+    }
+
+    private static void executar(int opcao) {
+        try {
+            switch (opcao) {
+                case 1: 
+                    cadastrarFuncionario(); 
+                    break;
+                case 2: 
+                    cadastrarFornecedor(); 
+                    break;
+                case 3: 
+                    listarFuncionarios(); 
+                    break;
+                case 4: 
+                    listarFornecedores(); 
+                    break;
+                case 5: 
+                    alterarTurno(); 
+                    break;
+                case 6: 
+                    consultarPagamentos(); 
+                    break;
+                case 7: 
+                    pagarFuncionario(); 
+                    break;
+                case 8: 
+                    pagarTodos(); 
+                    break;
+                case 0: 
+                    System.out.println("Saindo da area RH..."); 
+                    break;
+                default: 
+                    System.out.println("Opcao invalida.");
+            }
+        } catch (FazendaException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+    }
+
+    private static void cadastrarFuncionario() {
+        System.out.println("Tipo: 1-Gerente 2-Agricultor 3-Motorista 4-Veterinario 5-Motorista");
+        System.out.print("Tipo: ");
+        int tipo = Scanner.nextInt();
+
+        if(tipo < 1 || tipo > 5) {
+            System.out.println("Tipo invalido.");
+            return;
+        }
+
+        System.out.print("Nome: ");
+        String nome = Scanner.nextLine();
+        System.out.print("CPF: ");
+        String cpf = Scanner.nextLine();
+        System.out.print("Salario: R$ ");
+        double salario = Scanner.nextDouble();
+        int cadastro = fazenda.getFuncionarios().listarTodos().size() + 1;
+
+        Funcionario novo;
+        if(tipo == 1) {
+            System.out.print("Setor: ");
+            String setor = Scanner.nextLine();
+            System.out.print("Bonus: R$ ");
+            double bonus = Scanner.nextDouble();
+            novo = new Gerente(cadastro, nome, cpf, cpf, salario, bonus, setor);
+        } else if(tipo == 2) {
+            System.out.print("Cultura (ex.: Soja, Milho): ");
+            String cultura = Scanner.nextLine();
+            novo = new Agricultor(cadastro, nome, cpf, cultura, salario, cultura);
+        } else if(tipo == 3) {
+            Mecanico mecanico = new Mecanico(cadastro, nome, cpf, cpf, salario);
+            System.out.print("Digites as ferramentas separadas por virgula: ");
+            String[] lista = Scanner.nextLine().split(",");
+            for(String ferramenta : lista) {
+                if(!ferramenta.trim().isEmpty()) {
+                    mecanico.adicionarFerramentas(ferramenta.trim());
+                }
+            }
+            novo = mecanico;
+        } else if(tipo == 4) {
+            System.out.print("CRMV: ");
+            String crmv = Scanner.nextLine();
+            novo = new Veterinario(cadastro, nome, cpf, cpf, salario, crmv);
+        } else {
+            System.out.print("CNH: ");
+            String cnh = Scanner.nextLine();
+            novo = new Motorista(cadastro, nome, cpf, cpf, salario, cnh);
+        }
+        fazenda.getFuncionarios().adicionar(novo);
+        System.out.println("Cadastrado: " + novo);
+    }
+
+    private static void cadastrarFornecedor() {
+        System.out.print("Nome da empresa: ");
+        String nome = Scanner.nextLine();
+        System.out.print("CNPJ: ");
+        String cnpj = Scanner.nextLine();
+        System.out.print("Valor do contrato: R$ ");
+        double valor = Scanner.nextDouble();
+        
+        Fornecedor fornecedor = new Fornecedor(nome, cnpj, valor);
+        fazenda.getFornecedores().adicionar(fornecedor);
+        System.out.println("Cadastrado: " + fornecedor);
+    }
+
+    private static void listarFuncionarios() {
+        List<Funcionario> lista = fazenda.getFuncionarios().listarTodos();
+        if(lista.isEmpty()) {
+            System.out.println("Nenhum funcionario cadastrado.");
+            return;
+        }
+        System.out.println("Funcionarios:");
+        for(Funcionario f : lista) {
+            System.out.println(f);
+        }
+    }
+
+    private static void listarFornecedores() {
+        List<Fornecedor> lista = fazenda.getFornecedores().listarTodos();
+        if(lista.isEmpty()) {
+            System.out.println("Nenhum fornecedor cadastrado.");
+            return;
+        }
+        System.out.println("Fornecedores:");
+        for(Fornecedor f : lista) {
+            System.out.println(f);
+        }
+    }
+
+    private static void alterarTurno() throws ItemNaoEncontradoException {
+        listarFuncionarios();
+        Funcionario autorizador = escolherFuncionario("Cadastro do GERENTE que autoriza a mudanca: ");
+        if (!(autorizador instanceof Gerente)) {
+            System.out.println(autorizador.getNome() + " nao e gerente. So o gerente pode alterar turnos.");
+            return;
+        }
+
+        Gerente gerente = (Gerente) autorizador;
+
+        Funcionario funcionario = escolherFuncionario("Cadastro do funcionario que vai mudar de turno: ");
+        String novoTurno = lerTurno();
+        gerente.alterarTurno(funcionario, novoTurno);
+        System.out.println("Turno de " + funcionario.getNome() + " agora e: " + funcionario.getTurno());
+    }
+
+    private static void consultarPagamentos() {
+        List<Pagavel> lista = new ArrayList<>();
+        lista.addAll(fazenda.getFuncionarios().listarTodos());
+        lista.addAll(fazenda.getFornecedores().listarTodos());
+
+        System.out.println("Pagamentos:");
+        for (Pagavel p : lista) {
+            System.out.println("R$ " + String.format("%10.2f", p.getValorPagamento()) + "  <-  " + p);
+        }
+        System.out.println("Total a pagar: R$ " + String.format("%.2f", fazenda.calcularTotalPagamentos()));
+        System.out.println("Caixa atual:   R$ " + String.format("%.2f", fazenda.getCaixa()));
+    }
+
+    private static void pagarFuncionario() throws FazendaException {
+        listarFuncionarios();
+        Funcionario f = escolherFuncionario("Cadastro do funcionario a pagar: ");
+        fazenda.pagar(f);
+        System.out.println("Pago R$ " + String.format("%.2f", f.getValorPagamento()) + " para " + f.getNome() + ". Caixa atual: R$ " + String.format("%.2f", fazenda.getCaixa()));
+    }
+
+    private static void pagarTodos() {
+        double total = fazenda.calcularTotalPagamentos();
+        try {
+            fazenda.pagarTodos();
+            System.out.println("Pagamentos realizados: R$ " + String.format("%.2f", total) + ". Caixa atual: R$ " + String.format("%.2f", fazenda.getCaixa()));
+        } catch (SaldoInsuficienteException e) {
+            System.out.println("Nenhum pagamento foi feito. " + e.getMessage());
+        }
+    }
+
+     //Auxiliares
+
+    private static Funcionario escolherFuncionario(String mensagem) throws ItemNaoEncontradoException {
+        System.out.print(mensagem);
+        int num = Scanner.nextInt();
+        Funcionario f = null;
+        for(Funcionario t : fazenda.getFuncionarios().listarTodos()) {
+            if(num == t.getCadastro()) {
+                f = t;
+                break;
+            }
+        }
+        Scanner.nextLine();
+        return f;
+    }
+
+    private static String lerTurno() {
+        while (true) {
+            System.out.println("Turno (1-Manha, 2-Tarde, 3-Noite): ");
+            int opcao = Scanner.nextInt();
+            if (opcao == 1) return "Manha";
+            if (opcao == 2) return "Tarde";
+            if (opcao == 3) return "Noite";
+            System.out.println("Turno invalido.");
+            Scanner.nextLine();
+        }
+    }
+}
