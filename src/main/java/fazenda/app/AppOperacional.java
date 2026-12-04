@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Scanner;
 
 
-public class MainOperacional {
+public class AppOperacional {
     private static Fazenda fazenda = new Fazenda(10000000.0);
     private static Scanner Scanner = new Scanner(System.in);
 

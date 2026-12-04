@@ -2,7 +2,7 @@ package fazenda.app;
 
 import java.util.Scanner;
 
-public class MainMain {
+public class Main {
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
@@ -15,16 +15,16 @@ public class MainMain {
 
             switch (opcao) {
                 case 1:
-                    MainOperacional.main(args);
+                    AppOperacional.main(args);
                     break;
                 case 2:
-                    MainComercio.main(args);
+                    AppComercio.main(args);
                     break;
                 case 3:
-                    MainInspetor.main(args);
+                    AppInspetor.main(args);
                     break;
                 case 4:
-                    MainRH.main(args);
+                    AppRH.main(args);
                     break;
                 case 0:
                     System.out.println("Encerrando o sistema...");

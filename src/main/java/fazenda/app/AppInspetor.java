@@ -7,7 +7,7 @@ import fazenda.util.InspectorReflexao;
 import java.util.List;
 import java.util.Scanner;
 
-public class MainInspetor {
+public class AppInspetor {
     private static Fazenda fazenda = new Fazenda(10000000.0);
     private static Scanner scanner = new Scanner(System.in);
 

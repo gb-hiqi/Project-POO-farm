@@ -13,7 +13,7 @@ import fazenda.model.products.*;
 import java.util.List;
 import java.util.Scanner;
 
-public class MainComercio {
+public class AppComercio {
     private static Scanner Scanner = new Scanner(System.in);
     private static Fazenda fazenda = new Fazenda(10000000.0);
     public static void main(String[] args) {

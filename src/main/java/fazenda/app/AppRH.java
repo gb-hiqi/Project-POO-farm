@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class MainRH {
+public class AppRH {
     private static Fazenda fazenda = new Fazenda(100000000.0);
     private static Scanner Scanner = new Scanner(System.in);
 
