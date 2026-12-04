@@ -33,19 +33,27 @@ public class BancoDados {
         
     }
 
-    public static void carregarRH(Fazenda fazenda) throws FazendaException {
-        // fazenda.getFuncionarios().adicionar(new Gerente(1, "Ana Souza", "111.111.111-11", "Manha", 6000, "Administracao", 1500));
-        // fazenda.getFuncionarios().adicionar(new Agricultor(2, "Joao Lima", "222.222.222-22", "Manha", 2500, "Soja"));
+    public static void carregarOperacional(Fazenda fazenda) throws FazendaException {
+        fazenda.getFuncionarios().adicionar(new Agricultor(1, "Joao Lima", "222.222.222-22", "Manha", 2500, "Soja"));
+        fazenda.getFuncionarios().adicionar(new Agricultor(2, "Marcos Silva", "666.666.666-66", "Tarde", 2500, "Milho"));
 
-        // Mecanico mecanico = new Mecanico(3, "Carlos Dias", "333.333.333-33", "Tarde", 3000);
-        // mecanico.adicionarFerramenta("Chave inglesa");
-        // mecanico.adicionarFerramenta("Macaco hidraulico");
-        // fazenda.getFuncionarios().adicionar(mecanico);
+        Mecanico mecanico = new Mecanico(3, "Carlos Dias", "333.333.333-33", "Tarde", 3000);
+        mecanico.adicionarFerramentas("Chave inglesa");
+        mecanico.adicionarFerramentas("Macaco hidraulico");
+        fazenda.getFuncionarios().adicionar(mecanico);
 
-        // fazenda.getFuncionarios().adicionar(new Veterinario(4, "Beatriz Rocha", "444.444.444-44", "Manha", 4500, "CRMV-SP 12345"));
-        // fazenda.getFuncionarios().adicionar(new Motorista(5, "Pedro Alves", "555.555.555-55", "Tarde", 2800, "12345678900"));
+        fazenda.getFuncionarios().adicionar(new Veterinario(4, "Beatriz Rocha", "444.444.444-44", "Manha", 4500, "CRMV-SP 12345"));
 
-        // fazenda.getFornecedores().adicionar(new Fornecedor("Agro Insumos Ltda", "12.345.678/0001-90", 3500));
-        // fazenda.getFornecedores().adicionar(new Fornecedor("Racoes Boa Vista", "98.765.432/0001-10", 2000));        
+        fazenda.getAnimal().adicionar(new Vaca("Mimosa", 450, 5, 3500, 12.5));
+        fazenda.getAnimal().adicionar(new Vaca("Estrela", 480, 6, 3800, 10.0));
+        fazenda.getAnimal().adicionar(new Galinha("Pintadinha", 2.1, 1, 35, 6));
+        fazenda.getAnimal().adicionar(new Galinha("Carijo", 2.3, 2, 40, 5));
+
+        Trator massey = new Trator("MF4275", 2015, 120000);
+        Trator valtra = new Trator("A950", 2020, 180000);
+        fazenda.getTratores().adicionar(massey);
+        fazenda.getTratores().adicionar(valtra);
+
+        fazenda.reportarProblema(new ProblemaTecnico(valtra, "Farol queimado", 2));      
     }
 }

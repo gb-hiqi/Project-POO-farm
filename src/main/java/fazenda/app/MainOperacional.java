@@ -18,7 +18,7 @@ public class MainOperacional {
 
     public static void main(String[] args) {
          try {
-        BancoDados.carregarComercio(fazenda);
+        BancoDados.carregarOperacional(fazenda);
     } catch (FazendaException e) {
         System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
         return;
@@ -41,7 +41,7 @@ public class MainOperacional {
 
     private static void mostrarMenu() {
         System.out.println("\n1. Cadastrar animal");
-        System.out.println("2. Listar trator");
+        System.out.println("2. Cadastrar trator");
         System.out.println("3. Consultar a saude dos animais");
         System.out.println("4. Listar tratores");
         System.out.println("5. Realizar colheita");

@@ -9,7 +9,7 @@ import java.util.List;
 public class Mecanico extends Funcionario {
     private List<String> ferramentas;
 
-    public Mecanico(int cadastro, String nome, String cpf, String turno, double salario, String ferramentas) {
+    public Mecanico(int cadastro, String nome, String cpf, String turno, double salario) {
         super(cadastro, nome, cpf, turno, salario);
         this.ferramentas = new ArrayList<>();
     }
