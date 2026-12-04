@@ -8,7 +8,7 @@ public class Galinha extends Animal {
 
     public Galinha(String nome, double peso, int idade, double precoBase, int ovos) {
         super(nome, peso, idade, precoBase);
-        if(peso < 0) {
+        if(ovos < 0) {
             throw new IllegalArgumentException("Digite uma quantidade de ovos valida.");
         }
         this.ovos = ovos;
