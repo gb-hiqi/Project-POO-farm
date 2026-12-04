@@ -6,31 +6,26 @@ import fazenda.exception.*;
 import fazenda.model.commercial.*;
 import fazenda.model.employees.*;
 import fazenda.model.interfaces.*;
-import fazenda.util.Teclado;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
 public class AppRH {
-    private static Fazenda fazenda;
-    private static Scanner Scanner = Teclado.SCANNER;
+    private static boolean dadosCarregados = false;
+    private static Fazenda fazenda = new Fazenda(100000000.0);
+    private static Scanner Scanner = new Scanner(System.in);
 
-    // Para rodar este modulo sozinho (sem passar pelo Main)
     public static void main(String[] args) {
-        Fazenda propria = new Fazenda(10000000.0);
-        try {
-            BancoDados.carregarRH(propria);
-        } catch (FazendaException e) {
-            System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
-            return;
+        if(!dadosCarregados) {
+            try {
+                BancoDados.carregarRH(fazenda);
+            } catch (FazendaException e) {
+                System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
+                return;
+            }
+            dadosCarregados = true;
         }
-        iniciar(propria);
-    }
-
-    // Chamado pelo Main, usando a fazenda compartilhada
-    public static void iniciar(Fazenda f) {
-        fazenda = f;
         System.out.println("----------Fazenda da Tia Joana----------");
         try {
             int opcao = -1;
@@ -119,80 +114,86 @@ public class AppRH {
         boolean valido = false;
         double salario = 0.0;
         do {
-            try {
-                System.out.print("Salario: R$ ");
-                salario = Scanner.nextDouble();
-                Scanner.nextLine();
-                if (salario <= 0) {
-                    throw new IllegalArgumentException("O salario deve ser maior que zero.");
-                }
-                valido = true;
-            } catch (InputMismatchException e) {
-                System.out.println("Salario invalido. Digite apenas numeros.");
-                Scanner.nextLine();
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-            }
-        } while (!valido);
-
-        String turno = lerTurno();
-        int cadastro = proximoCadastro();
-
-        Funcionario novo = null;
         try {
-            if(tipo == 1) {
-                System.out.print("Setor: ");
-                String setor = Scanner.nextLine();
-                double bonus = 0.0;
-                valido = false;
-                do {
-                    try {
-                        System.out.print("Bonus: R$ ");
-                        bonus = Scanner.nextDouble();
-                        Scanner.nextLine();
-                        if (bonus < 0) {
-                            throw new IllegalArgumentException("O bonus nao pode ser negativo.");
-                        }
-                        valido = true;
-                    } catch (InputMismatchException e) {
-                        System.out.println("Bonus invalido. Digite apenas numeros.");
-                        Scanner.nextLine();
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-                } while (!valido);
-                novo = new Gerente(cadastro, nome, cpf, turno, salario, bonus, setor);
-
-            } else if(tipo == 2) {
-                System.out.print("Cultura (ex.: Soja, Milho): ");
-                String cultura = Scanner.nextLine();
-                novo = new Agricultor(cadastro, nome, cpf, turno, salario, cultura);
-
-            } else if(tipo == 3) {
-                Mecanico mecanico = new Mecanico(cadastro, nome, cpf, turno, salario);
-                System.out.print("Digite as ferramentas separadas por virgula: ");
-                String[] lista = Scanner.nextLine().split(",");
-                for(String ferramenta : lista) {
-                    if(!ferramenta.trim().isEmpty()) {
-                        mecanico.adicionarFerramentas(ferramenta.trim());
-                    }
-                }
-                novo = mecanico;
-
-            } else if(tipo == 4) {
-                System.out.print("CRMV: ");
-                String crmv = Scanner.nextLine();
-                novo = new Veterinario(cadastro, nome, cpf, turno, salario, crmv);
-
-            } else {
-                System.out.print("CNH: ");
-                String cnh = Scanner.nextLine();
-                novo = new Motorista(cadastro, nome, cpf, turno, salario, cnh);
+            System.out.print("Salario: R$ ");
+            salario = Scanner.nextDouble();
+            Scanner.nextLine();
+            if (salario <= 0) {
+                throw new IllegalArgumentException("O salario deve ser maior que zero.");
             }
+            valido = true;
+        } catch (InputMismatchException e) {
+            System.out.println("Salario invalido. Digite apenas numeros.");
+            Scanner.nextLine();
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
+        } while (!valido);
 
+        String turno = lerTurno();
+
+        int cadastro = fazenda.getFuncionarios().listarTodos().size() + 1;
+
+        Funcionario novo = null;
+        if(tipo == 1) {
+            System.out.print("Setor: ");
+            String setor = Scanner.nextLine();
+            double bonus = 0.0;
+            valido = false;
+            do {
+                try {
+                    System.out.print("Bonus: R$ ");
+                    bonus = Scanner.nextDouble();
+                    Scanner.nextLine();
+                    if (bonus <= 0) {
+                        throw new IllegalArgumentException("O bonus deve ser maior que zero.");
+                    }
+                    valido = true;
+                } catch (InputMismatchException e) {
+                    System.out.println("Bonus invalido. Digite apenas numeros.");
+                    Scanner.nextLine();
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                }
+        } while (!valido);
+
+            try {
+                novo = new Gerente(cadastro, nome, cpf, turno, salario, bonus, setor);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+
+        } else if(tipo == 2) {
+            System.out.print("Cultura (ex.: Soja, Milho): ");
+            String cultura = Scanner.nextLine();   
+            try {
+                novo = new Agricultor(cadastro, nome, cpf, turno, salario, cultura);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } else if(tipo == 3) {
+            Mecanico mecanico = new Mecanico(cadastro, nome, cpf, turno, salario);
+            System.out.print("Digite as ferramentas separadas por virgula: ");
+            String[] lista = Scanner.nextLine().split(",");
+            for(String ferramenta : lista) {
+                if(!ferramenta.trim().isEmpty()) {
+                    mecanico.adicionarFerramentas(ferramenta.trim());
+                }
+            }
+            try {
+                novo = mecanico;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } else if(tipo == 4) {
+            System.out.print("CRMV: ");
+            String crmv = Scanner.nextLine();
+            novo = new Veterinario(cadastro, nome, cpf, turno, salario, crmv);
+        } else {
+            System.out.print("CNH: ");
+            String cnh = Scanner.nextLine();
+            novo = new Motorista(cadastro, nome, cpf, turno, salario, cnh);
+        }
         if(novo == null) {
             System.out.println("\n  Falha no cadastro.");
             return;
@@ -347,7 +348,6 @@ public class AppRH {
         }
     }
 
-    // Le um numero inteiro e repete a pergunta ate a pessoa digitar um numero
     private static int lerInteiro(String mensagem) {
         while (true) {
             try {
@@ -360,16 +360,5 @@ public class AppRH {
                 Scanner.nextLine();
             }
         }
-    }
-
-    // Proximo numero de cadastro livre (maior cadastro existente + 1)
-    private static int proximoCadastro() {
-        int maior = 0;
-        for (Funcionario f : fazenda.getFuncionarios().listarTodos()) {
-            if (f.getCadastro() > maior) {
-                maior = f.getCadastro();
-            }
-        }
-        return maior + 1;
     }
 }

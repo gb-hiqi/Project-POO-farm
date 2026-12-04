@@ -10,29 +10,24 @@ import fazenda.model.employees.Funcionario;
 import fazenda.model.employees.Motorista;
 import fazenda.model.interfaces.*;
 import fazenda.model.products.*;
-import fazenda.util.Teclado;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
 public class AppComercio {
-    private static Scanner Scanner = Teclado.SCANNER;
-    private static Fazenda fazenda;
-    // Para rodar este modulo sozinho (sem passar pelo Main)
+    private static Scanner Scanner = new Scanner(System.in);
+    private static boolean dadosCarregados = false;
+    private static Fazenda fazenda = new Fazenda(10000000.0);
     public static void main(String[] args) {
-        Fazenda propria = new Fazenda(10000000.0);
-        try {
-            BancoDados.carregarComercio(propria);
-        } catch (FazendaException e) {
-            System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
-            return;
+        if(!dadosCarregados) {
+            try {
+                BancoDados.carregarComercio(fazenda);
+            } catch (FazendaException e) {
+                System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
+                return;
+            }
+            dadosCarregados = true;
         }
-        iniciar(propria);
-    }
-
-    // Chamado pelo Main, usando a fazenda compartilhada
-    public static void iniciar(Fazenda f) {
-        fazenda = f;
         System.out.println("----------Fazenda da Tia Joana----------");
         try {
             int opcao = -1;
@@ -163,7 +158,7 @@ public class AppComercio {
         System.out.println("Valor total no estoque: R$ " + String.format("%.2f", total));
     }
 
-    private static void registrarPedido() throws FazendaException {
+    private static void registrarPedido() throws ItemNaoEncontradoException {
         listarClientes();
         System.out.print("CPF do cliente: ");
         String cpf = Scanner.nextLine();

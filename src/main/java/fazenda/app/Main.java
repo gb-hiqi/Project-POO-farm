@@ -1,25 +1,12 @@
 package fazenda.app;
 
-import fazenda.connection.Fazenda;
-import fazenda.data.BancoDados;
-import fazenda.exception.FazendaException;
-import fazenda.util.Teclado;
 import java.util.Scanner;
 
 public class Main {
-    private static final Scanner scanner = Teclado.SCANNER;
+    private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         System.out.println("========== SISTEMA FAZENDA DA TIA JOANA ==========");
-
-        // Uma fazenda so, compartilhada por todos os modulos, carregada uma unica vez
-        Fazenda fazenda = new Fazenda(10000000.0);
-        try {
-            BancoDados.carregarTudo(fazenda);
-        } catch (FazendaException e) {
-            System.out.println("Erro ao carregar os dados de exemplo: " + e.getMessage());
-            return;
-        }
 
         int opcao;
         do {
@@ -28,16 +15,16 @@ public class Main {
 
             switch (opcao) {
                 case 1:
-                    AppOperacional.iniciar(fazenda);
+                    AppOperacional.main(args);
                     break;
                 case 2:
-                    AppComercio.iniciar(fazenda);
+                    AppComercio.main(args);
                     break;
                 case 3:
-                    AppInspetor.iniciar(fazenda);
+                    AppInspetor.main(args);
                     break;
                 case 4:
-                    AppRH.iniciar(fazenda);
+                    AppRH.main(args);
                     break;
                 case 0:
                     System.out.println("Encerrando o sistema...");
@@ -46,6 +33,8 @@ public class Main {
                     System.out.println("Opcao invalida. Tente novamente.");
             }
         } while (opcao != 0);
+
+        scanner.close();
     }
 
     private static void mostrarMenuPrincipal() {

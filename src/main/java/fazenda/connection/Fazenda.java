@@ -121,16 +121,7 @@ public class Fazenda {
         estoque.armazenar(p);
     }
 
-    public void registrarPedido(Pedido p) throws FazendaException {
-        // Animal e trator sao itens unicos: nao podem estar em dois pedidos ao mesmo tempo
-        Vendavel item = p.getItem();
-        if(item instanceof Animal || item instanceof Trator) {
-            for(Pedido pendente : filaEntregas) {
-                if(pendente.getItem() == item) {
-                    throw new FazendaException("Esse item ja esta reservado em outro pedido da fila de entregas.");
-                }
-            }
-        }
+    public void registrarPedido(Pedido p) {
         filaEntregas.add(p);
     }
 
@@ -166,8 +157,6 @@ public class Fazenda {
         } else if(item instanceof Trator) {
             Trator trator = (Trator) item;
             tratores.remover(trator);
-            // trator vendido sai tambem da fila de manutencao
-            filaManutencao.removeIf(problema -> problema.getTrator() == trator);
         }
     }
 
